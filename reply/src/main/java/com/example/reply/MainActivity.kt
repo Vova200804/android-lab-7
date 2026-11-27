@@ -1,4 +1,3 @@
-@file:OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
 /*
  * Copyright (C) 2023 The Android Open Source Project
  *
@@ -39,66 +38,42 @@ import com.example.reply.ui.theme.ReplyTheme
 
 class MainActivity : ComponentActivity() {
 
-    @OptIn(ExperimentalMaterial3WindowSizeClassApi::class)
-    override fun onCreate(savedInstanceState: Bundle?) {
-        enableEdgeToEdge()
-        super.onCreate(savedInstanceState)
-
-        setContent {
-            ReplyTheme {
-                val layoutDirection = LocalLayoutDirection.current
-                Surface(
-                    modifier = Modifier
-                        .padding(
-                            start = WindowInsets.safeDrawing.asPaddingValues()
-                                .calculateStartPadding(layoutDirection),
-                            end = WindowInsets.safeDrawing.asPaddingValues()
-                                .calculateEndPadding(layoutDirection)
-                        )
-                ) {
-                    val windowSize = calculateWindowSizeClass(this)
-
-                    ReplyApp(
-                        windowSize = windowSize.widthSizeClass,
-                    )
-                }
-            }
+  @OptIn(ExperimentalMaterial3WindowSizeClassApi::class)
+  override fun onCreate(savedInstanceState: Bundle?) {
+    enableEdgeToEdge()
+    super.onCreate(savedInstanceState)
+    setContent {
+      ReplyTheme {
+        val layoutDirection = LocalLayoutDirection.current
+        Surface(
+          modifier =
+            Modifier.padding(
+              start =
+                WindowInsets.safeDrawing.asPaddingValues().calculateStartPadding(layoutDirection),
+              end = WindowInsets.safeDrawing.asPaddingValues().calculateEndPadding(layoutDirection),
+            )
+        ) {
+          ReplyApp(windowSize = calculateWindowSizeClass(this).widthSizeClass)
         }
+      }
     }
+  }
 }
 
 @Preview(showBackground = true)
 @Composable
 fun ReplyAppCompactPreview() {
-    ReplyTheme {
-        Surface {
-            ReplyApp(
-                windowSize = WindowWidthSizeClass.Compact,
-            )
-        }
-    }
+  ReplyTheme { Surface { ReplyApp() } }
 }
 
 @Preview(showBackground = true, widthDp = 700)
 @Composable
 fun ReplyAppMediumPreview() {
-    ReplyTheme {
-        Surface {
-            ReplyApp(
-                windowSize = WindowWidthSizeClass.Medium,
-            )
-        }
-    }
+  ReplyTheme { Surface { ReplyApp(windowSize = WindowWidthSizeClass.Medium) } }
 }
 
 @Preview(showBackground = true, widthDp = 1000)
 @Composable
 fun ReplyAppExpandedPreview() {
-    ReplyTheme {
-        Surface {
-            ReplyApp(
-                windowSize = WindowWidthSizeClass.Expanded,
-            )
-        }
-    }
+  ReplyTheme { Surface { ReplyApp(windowSize = WindowWidthSizeClass.Expanded) } }
 }

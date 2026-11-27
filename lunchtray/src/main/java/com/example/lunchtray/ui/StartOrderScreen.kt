@@ -1,4 +1,3 @@
-@file:OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
 /*
  * Copyright (C) 2023 The Android Open Source Project
  *
@@ -33,31 +32,23 @@ import androidx.compose.ui.unit.dp
 import com.example.lunchtray.R
 
 @Composable
-fun StartOrderScreen(
-    onStartOrderButtonClicked: () -> Unit,
-    modifier: Modifier = Modifier
-) {
-    Column(
-        modifier = modifier,
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.Center
-    ) {
-        Button(
-            onClick = onStartOrderButtonClicked,
-            Modifier.widthIn(min = 250.dp)
-        ) {
-            Text(stringResource(R.string.start_order))
-        }
+fun StartOrderScreen(onStartOrderButtonClicked: () -> Unit, modifier: Modifier = Modifier) {
+  Column(
+    modifier = modifier,
+    horizontalAlignment = Alignment.CenterHorizontally,
+    verticalArrangement = Arrangement.Center,
+  ) {
+    Button(onClick = onStartOrderButtonClicked, Modifier.widthIn(min = 250.dp)) {
+      Text(stringResource(R.string.start_order))
     }
+  }
 }
 
 @Preview
 @Composable
-fun StartOrderPreview(){
-    StartOrderScreen(
-        onStartOrderButtonClicked = {},
-        modifier = Modifier
-            .padding(dimensionResource(R.dimen.padding_medium))
-            .fillMaxSize()
-    )
+fun StartOrderPreview() {
+  StartOrderScreen(
+    onStartOrderButtonClicked = {},
+    modifier = Modifier.padding(dimensionResource(R.dimen.padding_medium)).fillMaxSize(),
+  )
 }

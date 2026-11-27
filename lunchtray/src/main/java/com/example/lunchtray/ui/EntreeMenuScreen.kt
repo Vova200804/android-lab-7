@@ -29,31 +29,31 @@ import com.example.lunchtray.model.MenuItem.EntreeItem
 
 @Composable
 fun EntreeMenuScreen(
-    options: List<EntreeItem>,
-    onCancelButtonClicked: () -> Unit,
-    onNextButtonClicked: () -> Unit,
-    onSelectionChanged: (EntreeItem) -> Unit,
-    modifier: Modifier = Modifier
+  options: List<EntreeItem>,
+  onCancelButtonClicked: () -> Unit,
+  onNextButtonClicked: () -> Unit,
+  onSelectionChanged: (EntreeItem) -> Unit,
+  modifier: Modifier = Modifier,
 ) {
-    BaseMenuScreen(
-        options = options,
-        onCancelButtonClicked = onCancelButtonClicked,
-        onNextButtonClicked = onNextButtonClicked,
-        onSelectionChanged = onSelectionChanged as (MenuItem) -> Unit,
-        modifier = modifier
-    )
+  BaseMenuScreen(
+    options = options,
+    onCancelButtonClicked = onCancelButtonClicked,
+    onNextButtonClicked = onNextButtonClicked,
+    onSelectionChanged = onSelectionChanged as (MenuItem) -> Unit,
+    modifier = modifier,
+  )
 }
 
 @Preview
 @Composable
-fun EntreeMenuPreview(){
-    EntreeMenuScreen(
-        options = DataSource.entreeMenuItems,
-        onCancelButtonClicked = {},
-        onNextButtonClicked = {},
-        onSelectionChanged = {},
-        modifier = Modifier
-            .padding(dimensionResource(R.dimen.padding_medium))
-            .verticalScroll(rememberScrollState())
-    )
+fun EntreeMenuPreview() {
+  EntreeMenuScreen(
+    options = DataSource.entreeMenuItems,
+    onCancelButtonClicked = {},
+    onNextButtonClicked = {},
+    onSelectionChanged = {},
+    modifier =
+      Modifier.padding(dimensionResource(R.dimen.padding_medium))
+        .verticalScroll(rememberScrollState()),
+  )
 }

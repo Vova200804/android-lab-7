@@ -1,4 +1,3 @@
-@file:OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
 /*
  * Copyright (C) 2023 The Android Open Source Project
  *
@@ -28,48 +27,38 @@ import com.example.reply.ui.utils.ReplyNavigationType
 
 @Composable
 fun ReplyApp(
-    windowSize: WindowWidthSizeClass,
-    modifier: Modifier = Modifier,
+  modifier: Modifier = Modifier,
+  windowSize: WindowWidthSizeClass = WindowWidthSizeClass.Compact,
 ) {
-    val navigationType: ReplyNavigationType
-    val contentType: ReplyContentType
-    val viewModel: ReplyViewModel = viewModel()
-    val replyUiState = viewModel.uiState.collectAsState().value
-
-    when (windowSize) {
-        WindowWidthSizeClass.Compact -> {
-            navigationType = ReplyNavigationType.BOTTOM_NAVIGATION
-            contentType = ReplyContentType.LIST_ONLY
-        }
-        WindowWidthSizeClass.Medium -> {
-            navigationType = ReplyNavigationType.NAVIGATION_RAIL
-            contentType = ReplyContentType.LIST_ONLY
-        }
-        WindowWidthSizeClass.Expanded -> {
-            navigationType = ReplyNavigationType.PERMANENT_NAVIGATION_DRAWER
-            contentType = ReplyContentType.LIST_AND_DETAIL
-        }
-        else -> {
-            navigationType = ReplyNavigationType.BOTTOM_NAVIGATION
-            contentType = ReplyContentType.LIST_ONLY
-        }
+  val viewModel: ReplyViewModel = viewModel()
+  val replyUiState = viewModel.uiState.collectAsState().value
+  val navigationType: ReplyNavigationType
+  val contentType: ReplyContentType
+  when (windowSize) {
+    WindowWidthSizeClass.Medium -> {
+      navigationType = ReplyNavigationType.NAVIGATION_RAIL
+      contentType = ReplyContentType.LIST_ONLY
     }
-    ReplyHomeScreen(
-        navigationType = navigationType,
-        contentType = contentType,
-        replyUiState = replyUiState,
-        onTabPressed = { mailboxType: MailboxType ->
-            viewModel.updateCurrentMailbox(mailboxType = mailboxType)
-            viewModel.resetHomeScreenStates()
-        },
-        onEmailCardPressed = { email: Email ->
-            viewModel.updateDetailsScreenStates(
-                email = email
-            )
-        },
-        onDetailScreenBackPressed = {
-            viewModel.resetHomeScreenStates()
-        },
-        modifier = modifier
-    )
+    WindowWidthSizeClass.Expanded -> {
+      navigationType = ReplyNavigationType.PERMANENT_NAVIGATION_DRAWER
+      contentType = ReplyContentType.LIST_AND_DETAIL
+    }
+    else -> {
+      navigationType = ReplyNavigationType.BOTTOM_NAVIGATION
+      contentType = ReplyContentType.LIST_ONLY
+    }
+  }
+
+  ReplyHomeScreen(
+    replyUiState = replyUiState,
+    navigationType = navigationType,
+    contentType = contentType,
+    onTabPressed = { mailboxType: MailboxType ->
+      viewModel.updateCurrentMailbox(mailboxType = mailboxType)
+      viewModel.resetHomeScreenStates()
+    },
+    onEmailCardPressed = { email: Email -> viewModel.updateDetailsScreenStates(email = email) },
+    onDetailScreenBackPressed = { viewModel.resetHomeScreenStates() },
+    modifier = modifier,
+  )
 }

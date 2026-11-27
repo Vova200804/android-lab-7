@@ -1,4 +1,3 @@
-@file:OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
 /*
  * Copyright (C) 2023 The Android Open Source Project
  *
@@ -23,14 +22,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import com.example.cupcake.R
 
-/**
- * Composable that displays formatted [price] that will be formatted and displayed on screen
- */
+/** Composable that displays formatted [price] that will be formatted and displayed on screen */
 @Composable
 fun FormattedPriceLabel(subtotal: String, modifier: Modifier = Modifier) {
-    Text(
-        text = stringResource(R.string.subtotal_price, subtotal),
-        modifier = modifier,
-        style = MaterialTheme.typography.headlineSmall
-    )
+  Text(
+    text = stringResource(R.string.subtotal_price, subtotal),
+    modifier = modifier,
+    style = MaterialTheme.typography.headlineSmall,
+  )
 }

@@ -1,13 +1,33 @@
 package com.example.mycity.ui
+
+import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
-import com.example.mycity.data.PlaceRepository
+import com.example.mycity.data.CityData
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.flow.update
-data class CityUiState(val category:Int=0,val selectedId:String=PlaceRepository.places.first().id)
-class CityViewModel:ViewModel(){
- private val _uiState=MutableStateFlow(CityUiState())
- val uiState=_uiState.asStateFlow()
- fun selectCategory(category:Int){_uiState.value=CityUiState(category,PlaceRepository.inCategory(category).first().id)}
- fun selectPlace(id:String){_uiState.update{it.copy(selectedId=id)}}
+
+data class CityUiState(val categoryId: String = "restaurants", val placeId: String = "zaboy")
+
+class CityViewModel(private val savedState: SavedStateHandle) : ViewModel() {
+  private val _uiState =
+    MutableStateFlow(
+      CityUiState(savedState["category"] ?: "restaurants", savedState["place"] ?: "zaboy")
+    )
+  val uiState = _uiState.asStateFlow()
+
+  fun selectCategory(id: String) {
+    val first = CityData.placesIn(id).first()
+    update(CityUiState(id, first.id))
+  }
+
+  fun selectPlace(id: String) {
+    val place = CityData.places.first { it.id == id }
+    update(CityUiState(place.categoryId, id))
+  }
+
+  private fun update(state: CityUiState) {
+    savedState["category"] = state.categoryId
+    savedState["place"] = state.placeId
+    _uiState.value = state
+  }
 }

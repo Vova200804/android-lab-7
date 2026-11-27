@@ -29,31 +29,31 @@ import com.example.lunchtray.model.MenuItem.SideDishItem
 
 @Composable
 fun SideDishMenuScreen(
-    options: List<SideDishItem>,
-    onCancelButtonClicked: () -> Unit,
-    onNextButtonClicked: () -> Unit,
-    onSelectionChanged: (SideDishItem) -> Unit,
-    modifier: Modifier = Modifier
+  options: List<SideDishItem>,
+  onCancelButtonClicked: () -> Unit,
+  onNextButtonClicked: () -> Unit,
+  onSelectionChanged: (SideDishItem) -> Unit,
+  modifier: Modifier = Modifier,
 ) {
-    BaseMenuScreen(
-        options = options,
-        onCancelButtonClicked = onCancelButtonClicked,
-        onNextButtonClicked = onNextButtonClicked,
-        onSelectionChanged = onSelectionChanged as (MenuItem) -> Unit,
-        modifier = modifier
-    )
+  BaseMenuScreen(
+    options = options,
+    onCancelButtonClicked = onCancelButtonClicked,
+    onNextButtonClicked = onNextButtonClicked,
+    onSelectionChanged = onSelectionChanged as (MenuItem) -> Unit,
+    modifier = modifier,
+  )
 }
 
 @Preview
 @Composable
-fun SideDishMenuPreview(){
-    SideDishMenuScreen(
-        options = DataSource.sideDishMenuItems,
-        onNextButtonClicked = {},
-        onCancelButtonClicked = {},
-        onSelectionChanged = {},
-        modifier = Modifier
-            .padding(dimensionResource(R.dimen.padding_medium))
-            .verticalScroll(rememberScrollState())
-    )
+fun SideDishMenuPreview() {
+  SideDishMenuScreen(
+    options = DataSource.sideDishMenuItems,
+    onNextButtonClicked = {},
+    onCancelButtonClicked = {},
+    onSelectionChanged = {},
+    modifier =
+      Modifier.padding(dimensionResource(R.dimen.padding_medium))
+        .verticalScroll(rememberScrollState()),
+  )
 }

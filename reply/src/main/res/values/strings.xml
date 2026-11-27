@@ -16,23 +16,19 @@
   -->
 <resources>
     <string name="app_name">Reply</string>
-    <string name="navigation_drawer">Navigation Drawer</string>
-    <string name="navigation_rail">Navigation Rail</string>
-    <string name="navigation_bottom">Navigation Bottom</string>
-    <string name="navigation_back">Back</string>
-    <string name="details_screen">Details Screen</string>
-    <string name="tab_inbox">Inbox</string>
-    <string name="tab_sent">Sent</string>
-    <string name="tab_drafts">Drafts</string>
-    <string name="tab_spam">Spam</string>
-    <string name="logo">Logo</string>
+    <string name="navigation_back">Назад</string>
+    <string name="tab_inbox">Входящие</string>
+    <string name="tab_sent">Отправленные</string>
+    <string name="tab_drafts">Черновики</string>
+    <string name="tab_spam">Спам</string>
+    <string name="logo">Логотип</string>
 
-    <string name="profile">Profile</string>
-    <string name="reply">Reply</string>
-    <string name="reply_all">Reply All</string>
-    <string name="continue_composing">Continue Composing</string>
-    <string name="delete">Delete</string>
-    <string name="move_to_inbox">Move to Inbox</string>
+    <string name="profile">Профиль</string>
+    <string name="reply">Ответить</string>
+    <string name="reply_all">Ответить всем</string>
+    <string name="continue_composing">Продолжить письмо</string>
+    <string name="delete">Удалить</string>
+    <string name="move_to_inbox">Во входящие</string>
 
     <string name="account_4_first_name">Tracy</string>
     <string name="account_4_last_name">Alvarez</string>
@@ -74,102 +70,52 @@
     <string name="account_13_last_name">Hawkins</string>
     <string name="account_13_email">fhawkank@altostrat.com</string>
 
-    <string name="email_0_subject">Package shipped!</string>
-    <string name="email_0_body">
-        Cucumber Mask Facial has shipped.\n\nKeep an eye out for a package to arrive between this
-        Thursday and next Tuesday. If for any reason you don\'t receive your package before the end
-        of next week, please reach out to us for details on your shipment.\n\nAs always, thank you
-        for shopping with us and we hope you love our specially formulated Cucumber Mask!
-    </string>
-    <string name="email_0_time">20 mins ago</string>
+    <string name="email_0_subject">Посылка отправлена!</string>
+    <string name="email_0_body">Ваша посылка отправлена. Она должна прибыть между четвергом и вторником. Если доставка задержится, напишите нам. Спасибо за покупку!</string>
+    <string name="email_0_time">20 минут назад</string>
 
-    <string name="email_1_subject">Brunch this weekend?</string>
-    <string name="email_1_body">
-        I\'ll be in your neighborhood doing errands and was hoping to catch you for a coffee this
-        Saturday. If you don\'t have anything scheduled, it would be great to see you! It feels like
-        its been forever.\n\nIf we do get a chance to get together, remind me to tell you about Kim.
-        She stopped over at the house to say hey to the kids and told me all about her trip to
-        Mexico.\n\nTalk to you soon,\nAli
-    </string>
-    <string name="email_1_time">40 mins ago</string>
+    <string name="email_1_subject">Встретимся в выходные?</string>
+    <string name="email_1_body">В субботу буду рядом с твоим домом. Может, встретимся за чашкой кофе? Давно не виделись! Расскажу о последних новостях. Напиши, когда тебе будет удобно.</string>
+    <string name="email_1_time">1 час назад</string>
 
-    <string name="email_2_subject">Bonjour from Paris</string>
-    <string name="email_2_body">
-        Here are some great shots from my trip...
-    </string>
-    <string name="email_2_time">1 hour ago</string>
+    <string name="email_2_subject">Привет из Парижа</string>
+    <string name="email_2_body">Привет! Отправляю фотографии из Парижа. Здесь очень красиво. Скоро расскажу о поездке подробнее.</string>
+    <string name="email_2_time">1 час назад</string>
 
-    <string name="email_3_subject">High school reunion?</string>
-    <string name="email_3_body">
-        Hi friends,\n\nI was at the grocery store on Sunday night.. when I ran into Genie Williams!
-        I almost didn\'t recognize her afer 20 years!\n\nAnyway, it turns out she is on the
-        organizing committee for the high school reunion this fall. I don\'t know if you were
-        planning on going or not, but she could definitely use our help in trying to track down lots
-        of missing alums.\n\nIf you can make it, we\'re doing a little phone-tree party at her place
-        next Saturday, hoping that if we can find one person, thee more will...
-    </string>
-    <string name="email_3_time">2 hours ago</string>
+    <string name="email_3_subject">Встреча выпускников</string>
+    <string name="email_3_body">Привет, друзья! Осенью состоится встреча выпускников. Поможете найти одноклассников и пригласить их? Будет приятно увидеть всех снова.</string>
+    <string name="email_3_time">1 час назад</string>
 
-    <string name="email_4_subject">Brazil trip</string>
-    <string name="email_4_body">
-        Thought we might be able to go over some details about our upcoming vacation.\n\nI\'ve been
-        doing a bit of research and have come across a few paces in Northern Brazil that I think we
-        should check out. One, the north has some of the most predictable wind on the planet. I\'d
-        love to get out on the ocean and kitesurf for a couple of days if we\'re going to be
-        anywhere near or around Taiba. I hear it\'s beautiful there and if you\'re up for it, I\'d
-        love to go. Other than that, I haven\'t spent too much time looking into places along our
-        road trip route. I\'m assuming we can find places to stay and things to do as we drive and
-        find places we think look interesting. But... I know you\'re more of a planner, so if you
-        have ideas or places in mind, lets jot some ideas down!\n\nMaybe we can jump on the phone
-        later today if you have a second.
-    </string>
-    <string name="email_4_time">2 hours ago</string>
+    <string name="email_4_subject">Поездка в Бразилию</string>
+    <string name="email_4_body">Давай обсудим нашу поездку в Бразилию. Я нашёл несколько интересных мест на севере страны. Можно добавить их в маршрут и заранее выбрать жильё.</string>
+    <string name="email_4_time">1 час назад</string>
 
-    <string name="email_5_subject">Update to Your Itinerary</string>
-    <string name="email_5_body" />
-    <string name="email_5_time">2 hours ago</string>
+    <string name="email_5_subject">Изменения в маршруте</string>
+    <string name="email_5_body">Мы обновили информацию о вашей поездке. Проверьте даты и время отправления. Желаем приятного путешествия!</string>
+    <string name="email_5_time">1 час назад</string>
 
-    <string name="email_6_subject">Recipe to try</string>
-    <string name="email_6_body">
-        Raspberry Pie: We should make this pie recipe tonight! The filling is very quick to put
-        together.
-    </string>
-    <string name="email_6_time">2 hours ago</string>
+    <string name="email_6_subject">Попробуем новый рецепт</string>
+    <string name="email_6_body">Предлагаю приготовить малиновый пирог. Начинка делается быстро, а ягоды можно взять свежие или замороженные. Попробуем вечером?</string>
+    <string name="email_6_time">1 час назад</string>
 
-    <string name="email_7_subject">Delivered</string>
-    <string name="email_7_body">
-        Your shoes should be waiting for you at home!
-    </string>
-    <string name="email_7_time">2 hours ago</string>
+    <string name="email_7_subject">Доставлено</string>
+    <string name="email_7_body">Ваша обувь доставлена. Посылка ожидает вас дома. Спасибо за заказ!</string>
+    <string name="email_7_time">1 час назад</string>
 
-    <string name="email_8_subject">Your update on Google Play Store is live!</string>
-    <string name="email_8_body">
-        Your update, 0.1.1, is now live on the Play Store and available for your alpha users to
-        start testing.\n\nYour alpha testers will be automatically notified. If you\'d rather send
-        them a link directly, go to your Google Play Console and follow the instructions for
-        obtaining an open alpha testing link.
-    </string>
-    <string name="email_8_time">3 hours ago</string>
+    <string name="email_8_subject">Обновление опубликовано</string>
+    <string name="email_8_body">Новая версия приложения опубликована и доступна участникам тестирования. Проверьте работу обновления и отправьте замечания.</string>
+    <string name="email_8_time">1 час назад</string>
 
-    <string name="email_9_subject">(No subject)</string>
-    <string name="email_9_body">
-        Hey,\n\nWanted to email and see what you thought of
-    </string>
-    <string name="email_9_time">3 hours ago</string>
+    <string name="email_9_subject">Без темы</string>
+    <string name="email_9_body">Привет! Хотел узнать твоё мнение о нашей идее. Давай обсудим подробности.</string>
+    <string name="email_9_time">1 час назад</string>
 
-    <string name="email_10_subject">Try a free TrailGo account</string>
-    <string name="email_10_body">
-        Looking for the best hiking trails in your area? TrailGo gets you on the path to the
-        outdoors faster than you can pack a sandwich.\n\nWhether you\'re an experienced hiker or
-        just looking to get outside for the afternoon, there\'s a segment that suits you.
-    </string>
-    <string name="email_10_time">3 hours ago</string>
+    <string name="email_10_subject">Новые маршруты</string>
+    <string name="email_10_body">Откройте для себя пешеходные маршруты и прогулки на природе. Выберите подходящую длину и сложность.</string>
+    <string name="email_10_time">1 час назад</string>
 
-    <string name="email_11_subject">Free money</string>
-    <string name="email_11_body">
-        You\'ve been selected as a winner in our latest raffle! To claim your prize, click on the
-        link.
-    </string>
-    <string name="email_11_time">3 hours ago</string>
+    <string name="email_11_subject">Ваш выигрыш</string>
+    <string name="email_11_body">Вы получили рекламное письмо о розыгрыше. Это демонстрационное содержимое папки «Спам».</string>
+    <string name="email_11_time">1 час назад</string>
 
 </resources>

@@ -1,4 +1,3 @@
-@file:OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
 /*
  * Copyright (C) 2023 The Android Open Source Project
  *
@@ -17,12 +16,16 @@
 package com.example.cupcake.ui
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.Divider
 import androidx.compose.material3.OutlinedButton
@@ -43,96 +46,94 @@ import com.example.cupcake.ui.components.FormattedPriceLabel
 import com.example.cupcake.ui.theme.CupcakeTheme
 
 /**
- * Composable that displays the list of items as [RadioButton] options,
- * [onSelectionChanged] lambda that notifies the parent composable when a new value is selected,
- * [onCancelButtonClicked] lambda that cancels the order when user clicks cancel and
- * [onNextButtonClicked] lambda that triggers the navigation to next screen
+ * Composable that displays the list of items as [RadioButton] options, [onSelectionChanged] lambda
+ * that notifies the parent composable when a new value is selected, [onCancelButtonClicked] lambda
+ * that cancels the order when user clicks cancel and [onNextButtonClicked] lambda that triggers the
+ * navigation to next screen
  */
 @Composable
 fun SelectOptionScreen(
-    subtotal: String,
-    options: List<String>,
-    onSelectionChanged: (String) -> Unit = {},
-    onCancelButtonClicked: () -> Unit = {},
-    onNextButtonClicked: () -> Unit = {},
-    modifier: Modifier = Modifier
+  subtotal: String,
+  options: List<String>,
+  onSelectionChanged: (String) -> Unit = {},
+  onCancelButtonClicked: () -> Unit = {},
+  onNextButtonClicked: () -> Unit = {},
+  modifier: Modifier = Modifier,
 ) {
-    var selectedValue by rememberSaveable { mutableStateOf("") }
+  var selectedValue by rememberSaveable { mutableStateOf("") }
 
+  BoxWithConstraints(modifier = modifier) {
     Column(
-        modifier = modifier,
-        verticalArrangement = Arrangement.SpaceBetween
+      modifier =
+        Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).heightIn(min = maxHeight),
+      verticalArrangement = Arrangement.SpaceBetween,
     ) {
-        Column(modifier = Modifier.padding(dimensionResource(R.dimen.padding_medium))) {
-            options.forEach { item ->
-                Row(
-                    modifier = Modifier.selectable(
-                        selected = selectedValue == item,
-                        onClick = {
-                            selectedValue = item
-                            onSelectionChanged(item)
-                        }
-                    ),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    RadioButton(
-                        selected = selectedValue == item,
-                        onClick = {
-                            selectedValue = item
-                            onSelectionChanged(item)
-                        }
-                    )
-                    Text(item)
-                }
-            }
-            Divider(
-                thickness = dimensionResource(R.dimen.thickness_divider),
-                modifier = Modifier.padding(bottom = dimensionResource(R.dimen.padding_medium))
+      Column(modifier = Modifier.padding(dimensionResource(R.dimen.padding_medium))) {
+        options.forEach { item ->
+          Row(
+            modifier =
+              Modifier.selectable(
+                selected = selectedValue == item,
+                onClick = {
+                  selectedValue = item
+                  onSelectionChanged(item)
+                },
+              ),
+            verticalAlignment = Alignment.CenterVertically,
+          ) {
+            RadioButton(
+              selected = selectedValue == item,
+              onClick = {
+                selectedValue = item
+                onSelectionChanged(item)
+              },
             )
-            FormattedPriceLabel(
-                subtotal = subtotal,
-                modifier = Modifier
-                    .align(Alignment.End)
-                    .padding(
-                        top = dimensionResource(R.dimen.padding_medium),
-                        bottom = dimensionResource(R.dimen.padding_medium)
-                    )
-            )
+            Text(item)
+          }
         }
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(dimensionResource(R.dimen.padding_medium)),
-            horizontalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.padding_medium)),
-            verticalAlignment = Alignment.Bottom
+        Divider(
+          thickness = dimensionResource(R.dimen.thickness_divider),
+          modifier = Modifier.padding(bottom = dimensionResource(R.dimen.padding_medium)),
+        )
+        FormattedPriceLabel(
+          subtotal = subtotal,
+          modifier =
+            Modifier.align(Alignment.End)
+              .padding(
+                top = dimensionResource(R.dimen.padding_medium),
+                bottom = dimensionResource(R.dimen.padding_medium),
+              ),
+        )
+      }
+      Row(
+        modifier = Modifier.fillMaxWidth().padding(dimensionResource(R.dimen.padding_medium)),
+        horizontalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.padding_medium)),
+        verticalAlignment = Alignment.Bottom,
+      ) {
+        OutlinedButton(modifier = Modifier.weight(1f), onClick = onCancelButtonClicked) {
+          Text(stringResource(R.string.cancel))
+        }
+        Button(
+          modifier = Modifier.weight(1f),
+          // the button is enabled when the user makes a selection
+          enabled = selectedValue.isNotEmpty(),
+          onClick = onNextButtonClicked,
         ) {
-            OutlinedButton(
-                modifier = Modifier.weight(1f),
-                onClick = onCancelButtonClicked
-            ) {
-                Text(stringResource(R.string.cancel))
-            }
-            Button(
-                modifier = Modifier.weight(1f),
-                // the button is enabled when the user makes a selection
-                enabled = selectedValue.isNotEmpty(),
-                onClick = onNextButtonClicked
-            ) {
-                Text(stringResource(R.string.next))
-            }
+          Text(stringResource(R.string.next))
         }
+      }
     }
-
+  }
 }
 
 @Preview
 @Composable
 fun SelectOptionPreview() {
-    CupcakeTheme {
-        SelectOptionScreen(
-            subtotal = "299.99",
-            options = listOf("Option 1", "Option 2", "Option 3", "Option 4"),
-            modifier = Modifier.fillMaxHeight()
-        )
-    }
+  CupcakeTheme {
+    SelectOptionScreen(
+      subtotal = "299.99",
+      options = listOf("Option 1", "Option 2", "Option 3", "Option 4"),
+      modifier = Modifier.fillMaxHeight(),
+    )
+  }
 }
